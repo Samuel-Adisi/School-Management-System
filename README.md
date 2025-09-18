@@ -61,11 +61,4 @@ Follow the same pattern to install initial data for other applications.
 * Create users, users list, view user groups and permissions
 
 
-<br>
 
-# Contact me:
-- [Facebook](https://www.facebook.com/tareqmonwer1/)
-- [Linkedin](linkedin.com/in/tareqmonwer)
-- [Twitter](https://twitter.com/TareqMonwerDPI)
-- [Github](https://github.com/TareqMonwer)
-- [Website](https://www.tareqmonwer.com)
