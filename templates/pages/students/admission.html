@@ -1,0 +1,110 @@
+{% extends 'website/partials/website_base.html' %}
+{%load static %}
+{% load crispy_forms_tags %}
+
+{% block extra_css %}
+    <!-- SELECT 2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .selection {
+            width: 100% !important;
+        }
+        #id_current_address, #id_permanent_address {
+            max-height: 75px;
+        }
+    </style>
+{% endblock %}
+
+{% block main_content %}
+    {% include 'website/partials/website_navbar.html' %}
+    <div id="admission-header" class="text-light py-5 text-center" style="background: linear-gradient(95deg, #5533ff 40%, #25ddf5 100%)">
+        <div class="container">
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="text-light">Admission Form</h2>
+                    <p class="text-light">Please Fillout the form with proper information. We'll contact you shortly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="admission-form-main" class="py-4">
+        <div class="container-fluid">
+            {% if form.errors %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="alert alert-danger">
+                            <strong>{{ error|escape }}</strong>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        <strong>{{ error|escape }}</strong>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form id="admission-form" action="" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <input type="submit" value="Submit" class="btn btn-success">
+                    </form>
+                </div>
+                <div class="col-md-4">
+    <div class="notice p-4 bg-primary text-light" style="text-align: justify;">
+        <div class="video-instruction w-100">
+        <img src="{% static 'images/ATU.png' %}" alt="ATU Logo" style="width: 350px;" height="350px">
+        
+        </div>
+        <h6 style="color: black; font-size: 22px; font-weight: bold;">
+            Before filling out the application form, please check the admission eligibility and conditions.
+        </h6>
+        <h6>
+            <b>Admission Eligibility</b>
+        </h6>
+        <p class="text-light">
+            1. Must have passed SSC / equivalent examination with a minimum GPA of 2.00 from any group. <br>
+            2. Students who passed HSC (Vocational) can apply for admission in the 4th semester through credit transfer if seats are available. <br>
+            3. Students who passed HSC (Science) can apply for admission in the 3rd semester if seats are available. <br>
+            4. Students who passed after the year 2010 are also eligible to apply. 
+        </p>
+        <h3 class="mt-2" style="color: black; font-size: 22px; font-weight: bold;">
+            Conditions
+        </h3>
+        <p class="text-light">
+            1. Admission fees must be paid within 24 hours of application approval. <br>
+            2. Admission fees are non-refundable. <br>
+            3. After making bKash payment, the transaction ID must be informed via SMS. <br>
+            4. Once the admission process is complete, the student’s admission roll number will be sent via email or SMS. <br>
+            5. If you want to cancel your admission, you must contact the campus directly. <br>
+        </p>
+        <p class="text-light">
+            <b>
+                For Online Support: 0537872807
+            </b>
+        </p>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+    <script>
+        // Select image
+        $('input[type="file"]').change(function(e){
+            const fileName = e.target.files[0].name;
+            $('.custom-file-label').html(fileName);
+        });
+
+        // Select2 for city choice
+        $(document).ready(function() {
+            $('#id_city').select2();
+        });
+    </script>
+{% endblock %}
