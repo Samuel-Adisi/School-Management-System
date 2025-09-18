@@ -111,7 +111,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # ---------------- DATABASE ----------------
-DATABASES = {
+"""DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'SMS1',
@@ -120,6 +120,18 @@ DATABASES = {
         'HOST': 'localhost',
         'PORT': 5432,
     }
+}"""
+
+
+
+import dj_database_url
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default='postgresql://sms_44p3_user:3XRHdsx0x5ddy9dmsTS42FtDHRMtZ2nn@dpg-d35s3ljipnbc739oan5g-a.oregon-postgres.render.com/sms_44p3',
+        conn_max_age=600,
+        ssl_require=True
+    )
 }
 
 CACHES = {
