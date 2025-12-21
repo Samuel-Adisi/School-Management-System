@@ -48,7 +48,7 @@ django-import-export==3.2.0
 django-js-asset==2.1.0
 django-model-utils==4.3.1
 django-mptt==0.14.0
-django-redis-cache==3.0.1
+
 django-rename-app==0.1.6
 django-role-permissions==3.2.0
 django-social-share==2.3.0
@@ -65,14 +65,13 @@ future==0.18.3
 graphene==2.1.9
 graphql-core==2.3.2
 graphql-relay==2.0.1
-greenlet==2.0.2
+greenlet>=3.0.3
 html5lib==1.1
 idna==3.7
 importlib_metadata==8.7.0
 ipaddr==2.2.0
 jdcal==1.4.1
-jet-bridge-base==1.7.19
-jet-django==1.7.19
+
 kombu==5.3.1
 lockfile==0.12.2
 lxml==4.9.3
@@ -88,7 +87,7 @@ pep517==0.13.0
 pillow==10.3.0
 progress==1.6
 promise==2.3
-prompt-toolkit==2.0.9
+prompt-toolkit>=3.0.43
 psycopg2-binary==2.9.10
 pycodestyle==2.10.0
 pycparser==2.21
@@ -106,9 +105,10 @@ python-slugify==8.0.1
 python3-openid==3.2.0
 pytoml==0.1.21
 pytz==2023.3
-PyYAML==5.4
+PyYAML>=6.0
+
 qrcode==7.4.2
-redis==3.5.3
+
 regex==2023.6.3
 reportlab==4.2.5
 requests==2.31.0
