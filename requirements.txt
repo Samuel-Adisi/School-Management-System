@@ -1,0 +1,130 @@
+# Core
+Django==4.2.17
+asgiref==3.8.1
+sqlparse==0.5.1
+tzdata==2024.1
+typing_extensions==4.12.2
+
+# Django extensions
+django-allauth==0.63.6
+django-autoslug==1.9.9
+django-bootstrap4==24.1
+django-braces==1.15.0
+django-celery-beat==2.6.0
+django-celery-results==2.5.1
+django-ckeditor==6.7.1
+django-cors-headers==4.4.0
+django-countries==7.6.1
+django-crispy-forms==2.1
+crispy-bootstrap4==2024.1
+django-debug-toolbar==4.4.6
+django-environ==0.11.2
+django-extensions==3.2.3
+django-file-form==3.8.0
+django-filter==24.2
+django-import-export==4.0.7
+django-js-asset==2.2.0
+django-model-utils==4.5.1
+django-mptt==0.16.0
+django-redis==5.4.0
+
+django-rename-app==0.1.7
+django-role-permissions==3.2.0
+django-social-share==2.3.0
+django-tables2==2.7.0
+django-taggit==5.0.1
+django-timezone-field==6.1
+django-tinymce==4.1.0
+django-widget-tweaks==1.5.0
+
+# REST & Auth
+djangorestframework==3.15.2
+PyJWT==2.9.0
+oauthlib==3.2.2
+requests-oauthlib==2.0.0
+social-auth-core==4.5.4
+python3-openid==3.2.0
+
+# Celery stack
+celery==5.4.0
+kombu==5.3.7
+billiard==4.2.0
+vine==5.1.0
+amqp==5.2.0
+redis==5.0.7
+Markdown==3.6
+
+
+# Utilities
+requests==2.32.3
+urllib3==2.2.2
+certifi==2024.7.4
+charset-normalizer==3.3.2
+idna==3.8
+packaging==24.1
+regex==2024.7.24
+six==1.16.0
+python-dateutil==2.9.0.post0
+python-slugify==8.0.4
+python-crontab==3.0.0
+qrcode==7.4.2
+progress==1.6
+wcwidth==0.2.13
+colorama==0.4.6
+
+# Parsing / HTML / XML
+beautifulsoup4==4.12.3
+soupsieve==2.6
+html5lib==1.1
+lxml==5.2.2
+cssselect2==0.7.0
+tinycss2==1.3.0
+webencodings==0.5.1
+defusedxml==0.7.1
+
+# Files / Excel / PDF
+Pillow==10.4.0
+openpyxl==3.1.5
+et-xmlfile==1.1.0
+odfpy==1.4.1
+xlrd==2.0.1
+xlwt==1.3.0
+tablib==3.5.0
+pypdf==4.3.1
+reportlab==4.2.5
+svglib==1.5.1
+xhtml2pdf==0.2.16
+
+# Security / Crypto
+cryptography==43.0.1
+cffi==1.16.0
+pycparser==2.22
+
+# YAML / TOML
+PyYAML==6.0.2
+tomli==2.0.1
+toml==0.10.2
+
+# Faker / Data
+Faker==26.0.0
+text-unidecode==1.3
+
+# GraphQL (UPGRADED FROM GRAPHENE 2)
+graphene==3.3
+graphql-core==3.2.3
+graphql-relay==3.2.0
+promise==2.3
+
+# Logging / Monitoring
+sentry-sdk==2.10.0
+
+# Database
+psycopg2-binary==2.9.10
+
+# Misc
+msgpack==1.0.8
+MarkupPy==1.14
+lockfile==0.12.2
+retrying==1.3.4
+sslcommerz-lib==1.0
+whitenoise==6.7.0

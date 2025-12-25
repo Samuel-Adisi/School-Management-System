@@ -83,6 +83,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+     "allauth.account.middleware.AccountMiddleware",
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -111,20 +112,20 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # ---------------- DATABASE ----------------
-"""DATABASES = {
+DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'SMS1',
+        'NAME': 'ATUiCampus',
         'USER': 'postgres',
-        'PASSWORD': '1234',
+        'PASSWORD': 'phenyl',
         'HOST': 'localhost',
         'PORT': 5432,
     }
-}"""
+}
 
 
 
-import dj_database_url
+"""import dj_database_url
 
 DATABASES = {
     'default': dj_database_url.config(
@@ -132,14 +133,18 @@ DATABASES = {
         conn_max_age=600,
         ssl_require=True
     )
-}
+}"""
 
 CACHES = {
     "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "unique-sms-cache",
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/1",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        }
     }
 }
+
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
