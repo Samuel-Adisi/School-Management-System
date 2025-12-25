@@ -121,10 +121,20 @@
           <li>
             <a class="sidebar-link" 
               href="{% url academic_urls.create_subject %}">
-              Create Subject
+              Create Course
             </a>
           </li>
-          <li>
+
+           <li>
+            <a class="sidebar-link" 
+              href="{% url academic_urls.subject_list %}">
+               Course List
+            </a>
+          </li>
+          <!--
+          
+  
+             <li>
             <a class="sidebar-link" 
               href="{% url 'result:subject_groups' %}">
               Subject Groups
@@ -136,10 +146,14 @@
               Add Subject Group
             </a>
           </li>
+          
+          
+          -->
+        
           <li>
             <a class="sidebar-link" 
               href="{% url academic_urls.academic_sessions %}">
-              Academic Sessions
+              Academic Year
             </a>
           </li>
           <li>

@@ -6,12 +6,12 @@
 {% endblock %}
 
 {% block dashboard-body %}
-    <h4>Introduce New Subject</h4>
+    <h4>Introduce New Course</h4>
     <hr>
     <form action="{% url academic_urls.create_subject %}" method="POST" class="d-block">
         {% csrf_token %}
         {{ form|crispy }}
-        <input type="submit" value="Create Subject" class="btn btn-dark">
+        <input type="submit" value="Create Course" class="btn btn-dark">
     </form>
 {% endblock %}
 

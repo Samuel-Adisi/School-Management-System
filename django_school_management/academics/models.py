@@ -16,6 +16,16 @@ class Department(TimeStampedModel):
         max_length=5
     )
     code = models.PositiveIntegerField()
+    contact_email = models.EmailField(
+        max_length=255,
+        null=True,
+        blank=True
+    )
+    contact_phone = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True, 
+    )
     short_description = models.TextField(
         help_text=model_help_texts.DEPARTMENT_SHORT_DESCRIPTION_TEXT,
         blank=True,
@@ -31,16 +41,7 @@ class Department(TimeStampedModel):
         Teacher, on_delete=models.CASCADE,
         blank=True, null=True
     )
-    current_batch = models.ForeignKey(
-        model_help_texts.DEPARTMENT_CURRENT_BATCH_TEXT, on_delete=models.CASCADE,
-        blank=True, null=True,
-        related_name='current_batches'
-    )
-    batches = models.ManyToManyField(
-        model_help_texts.DEPARTMENT_BATCHES_TEXT,
-        related_name='department_batches',
-        blank=True
-    )
+    
     establish_date = models.DateField(auto_now_add=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -61,13 +62,14 @@ class Department(TimeStampedModel):
 
 
 class AcademicSession(TimeStampedModel):
-    year = models.PositiveIntegerField(unique=True)
+    start_year = models.PositiveIntegerField(unique=True,blank=True, null=True)
+    end_year = models.PositiveIntegerField(unique=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL, null=True)
 
     def __str__(self):
-        return '{} - {}'.format(self.year, self.year + 1)
+        return '{} / {}'.format(self.start_year, self.end_year)
     
     def create_resource(self):
         return reverse(AcademicsURLConstants.create_academic_session)
@@ -101,52 +103,106 @@ class Semester(TimeStampedModel):
         return reverse(AcademicsURLConstants.create_semester)
 
 
+
+
+
+class Programme(TimeStampedModel):
+    programme_name = models.CharField(max_length=255, unique=True, null=True, blank=True)
+    DEGREE_TYPES =[          
+        'BSc','Bachelor of Science',
+        'HND','Higher National Diploma',
+            'BTech','Bachelor of Technology',
+        'BA','Bachelor of Arts',
+        'BCom','Bachelor of Commerce',
+        'MSc','Master of Science',
+        'MA','Master of Arts',
+        'MCom','Master of Commerce',
+        'PhD','Doctor of Philosophy',
+        'MBA','Master of Business Administration'
+    
+    ]
+
+    STUDY_MODES = [
+        'Full-time',
+        'Part-time',
+        'Online',
+        'Distance Learning'
+    
+    ]
+    programme_code = models.CharField(
+        max_length=20,
+        unique=True,
+    )
+    degree_type = models.CharField(
+        max_length=50,
+        choices=[(dt, dt) for dt in DEGREE_TYPES],
+    )
+    study_mode = models.CharField(
+        max_length=20,
+        choices=[(dt, dt) for dt in STUDY_MODES],
+    )
+    description = models.TextField(
+        blank=True,
+        null=True
+    )
+    duration_years = models.PositiveIntegerField(
+        default=4
+    )
+
+    department = models.ForeignKey(Department, on_delete=models.CASCADE, blank=True, null=True)
+
+    def __str__(self):
+        return str(self.programme_name)
+
+    def create_resource(self):
+        return reverse(AcademicsURLConstants.create_programme)
+    
+
 class Subject(TimeStampedModel):
     SEMESTERS =[
-        1 , "First semester",
-        2, "Fecond semester"
+        (1 , "First semester"),
+        (2, "Second semester")
     ]
 
     LEVELS =[
-        100 , "level 100",
-        200, "Level 200",
-        300 , "Level 300",
-        400 , "Level 400"
+        
+        (100 , "level 100"),
+        (200, "Level 200"),
+        (300 , "Level 300"),
+        (400 , "Level 400")
+        
 
     ]
-    name = models.CharField(max_length=50)
-    subject_code = models.PositiveIntegerField(unique=True)
-    programme= models.ForeignKey('Programme', on_delete=models.CASCADE,
+    course_title = models.CharField(max_length=50)
+    course_code = models.CharField(max_length=10, unique=True)
+    programme= models.ForeignKey(Programme, on_delete=models.CASCADE,
         blank=True, null=True)
-
+    
+    level = models.PositiveIntegerField(  choices= LEVELS,default=100)
+    semester = models.PositiveIntegerField(choices= SEMESTERS,default=1)
+    credit_hours = models.PositiveIntegerField(null=True, blank=True)
     instructor = models.ForeignKey(
         Teacher, on_delete=models.CASCADE,
         blank=True, null=True
     )
-    theory_marks = models.PositiveIntegerField()
-    practical_marks = models.PositiveIntegerField()
-    created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL, null=True)
+    description= models.CharField(max_length=200, null=True, blank=True)
 
     def __str__(self):
-        return "{} ({})".format(self.name, self.subject_code)
+        return "{} ({})".format(self.course_title, self.course_code)
     
     def create_resource(self):
         return reverse(AcademicsURLConstants.create_subject)
 
 
 class Batch(TimeStampedModel):
-    year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE)
-    number = models.PositiveIntegerField(model_help_texts.BATCH_NUMBER_TEXT)
-    department = models.ForeignKey(Department, on_delete=models.CASCADE)
+    academic_year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE,null=True, blank=True)
+    programme = models.ForeignKey(Programme, on_delete=models.CASCADE, blank=True, null=True)
 
     class Meta:
         verbose_name_plural = 'Batches'
-        unique_together = ['year', 'department', 'number']
-
+        unique_together = ['academic_year', 'programme']
     def __str__(self):
-        return f'{self.department.name} Batch {self.number} ({self.year})'
+        return f'{self.programme.programme_name} Batch ({self.academic_year})'
 
     def create_resource(self):
         return reverse(AcademicsURLConstants.create_batch)
@@ -155,9 +211,9 @@ class Batch(TimeStampedModel):
 class TempSerialID(TimeStampedModel):
     student = models.OneToOneField('students.Student', on_delete=models.CASCADE,
                                    related_name='student_serial')
-    department = models.ForeignKey(Department, on_delete=models.CASCADE,
-                                   related_name='temp_serials')
-    year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE)
+    programme = models.ForeignKey(Programme, on_delete=models.CASCADE,
+                                   related_name='temp_serials', blank=True, null=True)
+    academic_year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE, null=True, blank=True)
     serial = models.CharField(max_length=50, blank=True)
 
     # class Meta:
@@ -186,54 +242,3 @@ class TempSerialID(TimeStampedModel):
         return f'{yf}-{bn}-{dc}-{syl}'
 
       
-
-    class Programme(TimeStampedModel):
-        programme_name = models.CharField(max_length=255, unique=True)
-        DEGREE_TYPES =[          
-            'BSc','Bachelor of Science',
-            'HND','Higher National Diploma',
-             'BTech','Bachelor of Technology',
-            'BA','Bachelor of Arts',
-            'BCom','Bachelor of Commerce',
-            'MSc','Master of Science',
-            'MA','Master of Arts',
-            'MCom','Master of Commerce',
-            'PhD','Doctor of Philosophy',
-            'MBA','Master of Business Administration'
-        
-        ]
-
-        STUDY_MODES = [
-            'Full-time',
-            'Part-time',
-            'Online',
-            'Distance Learning'
-        
-        ]
-        programme_code = models.CharField(
-            max_length=20,
-            unique=True,
-        )
-        degree_type = models.CharField(
-            max_length=50,
-            choices=[(dt, dt) for dt in DEGREE_TYPES],
-        )
-        study_mode = models.CharField(
-            max_length=20,
-            choices=[(dt, dt) for dt in STUDY_MODES],
-        )
-        description = models.TextField(
-            blank=True,
-            null=True
-        )
-        duration_years = models.PositiveIntegerField(
-            default=4
-        )
-
-        department = models.ForeignKey(Department, on_delete=models.CASCADE, blank=True, null=True)
-
-        def __str__(self):
-            return str(self.programme_name)
-
-        def create_resource(self):
-            return reverse(AcademicsURLConstants.create_programme)

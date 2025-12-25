@@ -211,7 +211,7 @@ class CreateBatchView(LoginRequiredMixin, UserPassesTestMixin, CreateView, Creat
     model = Batch
     template_name = 'academics/create_batch.html'
     success_url = reverse_lazy(AcademicsURLConstants.batch_list)
-    fields = ['department', 'year', 'number']
+    fields = ['programme', 'academic_year',]
 
     def test_func(self):
         user = self.request.user
