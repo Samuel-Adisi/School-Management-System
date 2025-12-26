@@ -75,29 +75,29 @@ class AcademicSession(TimeStampedModel):
         return reverse(AcademicsURLConstants.create_academic_session)
 
 
-class Semester(TimeStampedModel):
-    number = models.PositiveIntegerField(unique=True)
-    guide = models.ForeignKey(
-        Teacher, on_delete=models.CASCADE,
-        default=None, null=True, blank=True
-    )
-    created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL, null=True
-    )
 
+
+from datetime import date
+from django.utils import timezone
+class Semester(TimeStampedModel):
+    SEMESTERS =[
+        (1 , "First semester"),
+        (2, "Second semester")
+    ]
+    semester_number = models.IntegerField(choices=SEMESTERS , default='')
+    batch= models.ForeignKey(Batch, on_delete=models.CASCADE, default='')
+    
+    is_active = models.BooleanField(default=True)
     class Meta:
-        ordering = ['number', ]
+        ordering = ['semester_number', ]
 
     def __str__(self):
-        if self.number == 1:
+        if self.semester_number == 1:
             return '1st'
-        if self.number == 2:
+        if self.semester_number == 2:
             return '2nd'
-        if self.number == 3:
-            return '3rd'
-        if self.number and 3 < self.number <= 12:
-            return '%sth' % self.number
+        if self.semester_number and 3 < self.semester_number <= 12:
+            return '%sth' % self.semester_number
     
     def create_resource(self):
         return reverse(AcademicsURLConstants.create_semester)
