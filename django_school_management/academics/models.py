@@ -195,18 +195,20 @@ class Subject(TimeStampedModel):
 
 
 class Batch(TimeStampedModel):
+    batch_name= models.CharField(max_length=100,blank=False, null=True)
     academic_year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE,null=True, blank=True)
-    programme = models.ForeignKey(Programme, on_delete=models.CASCADE, blank=True, null=True)
+    programme = models.ForeignKey(Programme, on_delete=models.CASCADE, blank=False, null=True)
+    is_active = models.BooleanField(default=True)
+    created_at =models.DateField(auto_now_add=True, blank=True, null =True)
 
     class Meta:
         verbose_name_plural = 'Batches'
-        unique_together = ['academic_year', 'programme']
+        unique_together = ['academic_year', 'programme', 'batch_name' ,'created_at', 'is_active']
     def __str__(self):
         return f'{self.programme.programme_name} Batch ({self.academic_year})'
 
     def create_resource(self):
         return reverse(AcademicsURLConstants.create_batch)
-
 
 class TempSerialID(TimeStampedModel):
     student = models.OneToOneField('students.Student', on_delete=models.CASCADE,
