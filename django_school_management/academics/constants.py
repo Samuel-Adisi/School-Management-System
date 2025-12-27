@@ -15,6 +15,8 @@ class AcademicsURLEnum(Enum):
     import_subject_csv = 'upload-subjects-csv/'
     create_batch = 'create-batch/'
     batch_list = 'batch-list/'
+    create_programme = 'create-programme/'
+    programme_list = 'programme-list/'
 
 
 class AcademicsURLConstants:
@@ -31,3 +33,5 @@ class AcademicsURLConstants:
     import_subject_csv = f'academics:{AcademicsURLEnum.import_subject_csv.name}'
     create_batch = f'academics:{AcademicsURLEnum.create_batch.name}'
     batch_list = f'academics:{AcademicsURLEnum.batch_list.name}'
+    create_programme = f'academics:{AcademicsURLEnum.create_programme.name}'
+    programme_list = f'academics:{AcademicsURLEnum.programme_list.name}'

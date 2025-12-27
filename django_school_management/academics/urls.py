@@ -70,4 +70,17 @@ urlpatterns = [
         views.upload_subjects_csv,
         name=AcademicsURLEnum.import_subject_csv.name
     ),
+
+     path(
+        AcademicsURLEnum.create_programme.value,
+        views.create_programme,
+        name=AcademicsURLEnum.create_programme.name
+    ),
+
+    
+     path(
+        AcademicsURLEnum.programme_list.value,
+        views.programme_list,
+        name=AcademicsURLEnum.programme_list.name
+    ),
 ]

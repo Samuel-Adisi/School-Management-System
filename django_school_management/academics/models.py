@@ -75,37 +75,6 @@ class AcademicSession(TimeStampedModel):
         return reverse(AcademicsURLConstants.create_academic_session)
 
 
-
-
-from datetime import date
-from django.utils import timezone
-class Semester(TimeStampedModel):
-    SEMESTERS =[
-        (1 , "First semester"),
-        (2, "Second semester")
-    ]
-    semester_number = models.IntegerField(choices=SEMESTERS , default='')
-    batch= models.ForeignKey(Batch, on_delete=models.CASCADE, default='')
-    
-    is_active = models.BooleanField(default=True)
-    class Meta:
-        ordering = ['semester_number', ]
-
-    def __str__(self):
-        if self.semester_number == 1:
-            return '1st'
-        if self.semester_number == 2:
-            return '2nd'
-        if self.semester_number and 3 < self.semester_number <= 12:
-            return '%sth' % self.semester_number
-    
-    def create_resource(self):
-        return reverse(AcademicsURLConstants.create_semester)
-
-
-
-
-
 class Programme(TimeStampedModel):
     programme_name = models.CharField(max_length=255, unique=True, null=True, blank=True)
     DEGREE_TYPES =[          
@@ -196,8 +165,8 @@ class Subject(TimeStampedModel):
 
 class Batch(TimeStampedModel):
     batch_name= models.CharField(max_length=100,blank=False, null=True)
-    academic_year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE,null=True, blank=True)
-    programme = models.ForeignKey(Programme, on_delete=models.CASCADE, blank=False, null=True)
+    academic_year = models.ForeignKey(AcademicSession, on_delete=models.CASCADE, blank =True)
+    programme = models.ForeignKey(Programme, on_delete=models.CASCADE)
     is_active = models.BooleanField(default=True)
     created_at =models.DateField(auto_now_add=True, blank=True, null =True)
 
@@ -244,3 +213,30 @@ class TempSerialID(TimeStampedModel):
         return f'{yf}-{bn}-{dc}-{syl}'
 
       
+
+from datetime import date
+from django.utils import timezone
+class Semester(TimeStampedModel):
+    SEMESTERS =[
+        (1 , "First semester"),
+        (2, "Second semester")
+    ]
+    semester_number = models.IntegerField(choices=SEMESTERS , default='')
+    batch= models.ForeignKey(Batch, on_delete=models.CASCADE, default='')
+    start_date = models.DateField(blank =True)
+    end_date = models.DateField(blank=True)
+    
+    is_active = models.BooleanField(default=True)
+    class Meta:
+        ordering = ['semester_number', ]
+
+    def __str__(self):
+        if self.semester_number == 1:
+            return '1st'
+        if self.semester_number == 2:
+            return '2nd'
+        if self.semester_number and 3 < self.semester_number <= 12:
+            return '%sth' % self.semester_number
+    
+    def create_resource(self):
+        return reverse(AcademicsURLConstants.create_semester)

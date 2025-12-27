@@ -10,8 +10,8 @@ from django.urls import reverse_lazy
 
 from .constants import AcademicsURLConstants
 from .models import (Semester, Department,
-                     AcademicSession, Subject, Batch)
-from .forms import SemesterForm, DepartmentForm, AcademicSessionForm, SubjectForm
+                     AcademicSession, Subject, Batch,Programme)
+from .forms import SemesterForm, DepartmentForm, AcademicSessionForm, SubjectForm, ProgrammeForm
 from permission_handlers.administrative import (
     user_is_admin_su_editor_or_ac_officer,
     user_editor_admin_or_su,
@@ -229,3 +229,34 @@ class BatchListView(LoginRequiredMixin, UserPassesTestMixin, ListView):
         return user_is_teacher_or_administrative(user)
 
 batch_list_view = BatchListView.as_view()
+
+
+
+
+
+
+
+class CreateProgrammeView(LoginRequiredMixin, UserPassesTestMixin, CreateView, CreatedByMixin):
+    form_class = ProgrammeForm
+    template_name = 'academics/create_programme.html'
+    success_url = reverse_lazy(AcademicsURLConstants.programme_list)
+
+    def test_func(self):
+        user = self.request.user
+        return user_is_teacher_or_administrative(user)
+
+create_programme = CreateProgrammeView.as_view()
+
+
+
+class ProgrammeListView(LoginRequiredMixin, UserPassesTestMixin, ListView):
+    model = Programme
+    context_object_name = 'programmes'
+    template_name = 'academics/programme_list.html'
+
+    def test_func(self):
+        user = self.request.user
+        return user_is_teacher_or_administrative(user)
+
+programme_list = ProgrammeListView.as_view()
+

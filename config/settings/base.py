@@ -115,7 +115,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'DB',
+        'NAME': 'save',
         'USER': 'postgres',
         'PASSWORD': 'phenyl',
         'HOST': 'localhost',

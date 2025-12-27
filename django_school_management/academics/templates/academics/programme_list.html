@@ -1,0 +1,82 @@
+{% extends 'dashboard.html' %} 
+{% load static %} 
+
+{% block dashboard-body %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+    <li class="breadcrumb-item">
+      <a href="{% url academic_urls.programme_list %}">Programmes</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">All Programmes</li>
+  </ol>
+</nav>
+
+<div class="row">
+  <div class="col-8 mb-2">
+    <h4 class="ml-0">All Programmes</h4>
+  </div>
+  <div class="col-4">
+    <a href="{% url academic_urls.create_programme %}" class="btn btn-dark">Create New Programme</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Programme Name</th>
+          <th scope="col">Programme Code</th>
+          <th scope="col">Degree Type</th>
+          <th scope="col">Study Mode</th>
+          <th scope="col">Department</th>
+          <th scope="col">Duration (Years)</th>
+          <th scope="col">Description</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for programme in programmes %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>
+            <a href="{% url academic_urls.programme_detail programme.pk %}">
+              {{ programme.programme_name }}
+            </a>
+          </td>
+          <td>{{ programme.programme_code }}</td>
+          <td>{{ programme.degree_type|default:"-" }}</td>
+          <td>{{ programme.study_mode|default:"-" }}</td>
+          <td>
+            {% if programme.department %}
+              {{ programme.department }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td style="text-align: center">{{ programme.duration_years }}</td>
+          <td>
+            {% if programme.description %}
+              {{ programme.description|truncatewords:10 }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url academic_urls.programme_update programme.pk %}" class="btn btn-sm btn-primary">Edit</a>
+            <a href="{% url academic_urls.programme_delete programme.pk %}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="9" class="text-center">No programmes found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
